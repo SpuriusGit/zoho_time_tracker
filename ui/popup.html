@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tempo → Zoho</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { width: 460px; padding: 12px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .daynav { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+  .daynav .range { flex: 1; text-align: center; font-weight: 600; }
+  .field { margin-bottom: 10px; }
+  .field select, .field input { width: 100%; }
+  #plan { max-height: 260px; overflow-y: auto; margin-bottom: 10px; }
+  .day-head td { background: var(--surface); font-weight: 600; }
+  #log { max-height: 120px; overflow-y: auto; font-size: 11px; margin-top: 10px; }
+  #log div { padding: 1px 0; }
+  #log .bad { color: var(--err); }
+  .empty { padding: 20px; text-align: center; color: var(--muted); }
+  .summary {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    padding: 8px 10px; margin-bottom: 10px; font-size: 12px;
+  }
+  .summary div { display: flex; gap: 8px; padding: 1px 0; }
+  .summary .k { color: var(--muted); min-width: 74px; }
+  .summary .v { font-weight: 600; word-break: break-word; }
+</style>
+
+<header>
+  <h1>Tempo → Zoho</h1>
+  <div class="row">
+    <span id="status"></span>
+    <span id="build" class="muted" style="font-size:10px"></span>
+    <button id="settings" title="Options">⚙</button>
+  </div>
+</header>
+
+<div class="daynav">
+  <button id="prev" title="Previous day">←</button>
+  <span class="range" id="range">—</span>
+  <button id="next" title="Next day">→</button>
+  <button id="today" title="Jump to today">Today</button>
+</div>
+
+<div id="plan"><div class="empty">Loading day…</div></div>
+
+<div id="summary" class="summary"></div>
+
+<button id="openZoho" class="primary" style="width:100%" disabled>Open in Zoho</button>
+<div id="log"></div>
+
+<script type="module" src="popup.js"></script>

@@ -1,0 +1,10 @@
+{
+  "name": "tempo-zoho-time-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that copies Jira/Tempo worklogs into Zoho People Time Tracker.",
+  "type": "module",
+  "scripts": {
+    "test": "node test/plan.test.mjs && node test/zoho.test.mjs && node test/workitems.test.mjs && node test/smoke.test.mjs"
+  }
+}

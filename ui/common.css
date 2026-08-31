@@ -1,0 +1,77 @@
+:root {
+  --bg: #ffffff;
+  --fg: #172b4d;
+  --muted: #6b778c;
+  --line: #dfe1e6;
+  --accent: #0052cc;
+  --accent-fg: #ffffff;
+  --ok: #216e4e;
+  --ok-bg: #dcfff1;
+  --warn: #974f0c;
+  --warn-bg: #fff7d6;
+  --err: #ae2e24;
+  --err-bg: #ffecea;
+  --surface: #f7f8f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 13px/1.45 -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+h1 { font-size: 14px; margin: 0; }
+h2 { font-size: 13px; margin: 20px 0 8px; }
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #ebecf0; }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) { background: #0747a6; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea {
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  max-width: 100%;
+}
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.muted { color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; }
+.pill {
+  display: inline-block; padding: 1px 7px; border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+}
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.err { background: var(--err-bg); color: var(--err); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+th { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d2125; --fg: #c7d1db; --muted: #8c9bab; --line: #2c333a;
+    --surface: #22272b; --accent: #579dff; --accent-fg: #1d2125;
+    --ok: #7ee2b8; --ok-bg: #1c3329; --warn: #f5cd47; --warn-bg: #3b2c1a;
+    --err: #ff9c8f; --err-bg: #42221f;
+  }
+  button.primary:hover:not(:disabled) { background: #85b8ff; }
+  button:hover:not(:disabled) { background: #2c333a; }
+}
